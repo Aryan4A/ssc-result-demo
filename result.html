@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC Examination Result February 2026</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #ececec;
+      color: #222;
+    }
+
+    .topbar {
+      background: #2f3136;
+      color: white;
+      padding: 12px 16px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .board-header {
+      background: #57aeb2;
+      color: white;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #f0c400;
+      border: 2px solid white;
+      flex-shrink: 0;
+    }
+
+    .board-header h2 {
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 28px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 24px;
+    }
+
+    .login-title {
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 800;
+      margin-bottom: 34px;
+      color: #111827;
+    }
+
+    input {
+      width: 100%;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #cfcfcf;
+      margin-bottom: 24px;
+      font-size: 22px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #57aeb2;
+    }
+
+    .note-box {
+      background: #505767;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      border-radius: 14px;
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      width: 100%;
+      background: #3d8890;
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 14px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #2f7178;
+    }
+
+    .small-note {
+      text-align: center;
+      color: #666;
+      margin-top: 24px;
+      font-size: 15px;
+    }
+
+    .error {
+      margin-bottom: 18px;
+      background: #ffe3e3;
+      color: #b10000;
+      border: 1px solid #ffb3b3;
+      padding: 14px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result-page {
+      display: none;
+    }
+
+    .logout-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .logout-btn {
+      background: #57aeb2;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .result-card {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+    }
+
+    .result-heading {
+      text-align: center;
+      line-height: 1.5;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .line {
+      border-top: 2px solid #767676;
+      margin: 16px 0 22px;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .details-left {
+      font-size: 16px;
+      line-height: 2;
+      font-weight: 600;
+    }
+
+    .details-left span {
+      display: inline-block;
+      min-width: 120px;
+    }
+
+    .qr {
+      width: 120px;
+      height: 120px;
+      border: 2px solid #000;
+      object-fit: cover;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      border: 2px solid #7b7b7b;
+    }
+
+    th {
+      border-bottom: 2px solid #7b7b7b;
+      padding: 16px 10px;
+      color: #4d5560;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .summary {
+      border: 2px solid #7b7b7b;
+      border-top: none;
+      padding: 24px;
+      line-height: 2.1;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pass {
+      font-weight: 700;
+    }
+
+    .footnote {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #555;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .disclaimer {
+      margin-top: 26px;
+    }
+
+    .disclaimer h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer p {
+      color: #444;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .print-wrap {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .print-btn {
+      background: #b7dede;
+      color: #444;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    @media(max-width:600px) {
+      .details {
+        flex-direction: column;
+      }
+
+      .qr {
+        width: 100px;
+        height: 100px;
+      }
+
+      .login-title {
+        font-size: 24px;
+      }
+
+      input {
+        font-size: 18px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="topbar">SSC Result Login</div>
+
+  <div class="board-header">
+    <div class="logo"></div>
+
+```
+<h2>
+  MAHARASHTRA STATE BOARD OF SECONDARY<br>
+  & HIGHER SECONDARY EDUCATION, PUNE
+</h2>
+```
+
+  </div>
+
+  <div class="container">
+
+```
+<!-- LOGIN PAGE -->
+<div class="card" id="loginPage">
+
+  <div class="login-title">
+    SSC EXAMINATION RESULT<br>
+    FEBRUARY 2026
+  </div>
+
+  <input type="text" id="seatNo" placeholder="Seat Number *">
+
+  <input type="text" id="motherName" placeholder="Mother First Name *">
+
+  <div class="note-box">
+    Enter XXX, if mother's name is not mentioned in application form
+  </div>
+
+  <div class="error" id="errorBox">
+    Invalid Seat Number or Mother's First Name
+  </div>
+
+  <button class="btn" onclick="checkResult()">
+    View Result
+  </button>
+
+  <div class="small-note">
+    Note: An asterisk (*) indicates a required field
+  </div>
+
+</div>
+
+
+<!-- RESULT PAGE -->
+<div class="result-page" id="resultPage">
+
+  <div class="logout-wrap">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="result-card">
+
+    <div class="result-heading">
+      MAHARASHTRA STATE BOARD OF SECONDARY & HIGHER<br>
+      SECONDARY EDUCATION PUNE<br>
+      SSC EXAMINATION RESULT FEBRUARY 2026<br>
+      RESULT
+    </div>
+
+    <div class="line"></div>
+
+    <div class="details">
+
+      <div class="details-left">
+        <div><span>Name</span> : SHRITEJ MAHADEV PATIL</div>
+        <div><span>Mother</span> : PRANITA MAHADEV PATIL</div>
+        <div><span>Seat No.</span> : F132183</div>
+        <div><span>Division</span> : KOLHAPUR</div>
+      </div>
+
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=SSCRESULT" alt="QR">
+
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>SUBJECT CODE</th>
+          <th>SUBJECT NAME</th>
+          <th>MARKS OBTAINED</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>MARATHI (1ST LANG)</td>
+          <td><b>081</b></td>
+        </tr>
+
+        <tr>
+          <td>15</td>
+          <td>HINDI (2/3 LANG)</td>
+          <td><b>075</b></td>
+        </tr>
+
+        <tr>
+          <td>17</td>
+          <td>ENGLISH (2/3 LANG)</td>
+          <td><b>078</b></td>
+        </tr>
+
+        <tr>
+          <td>71</td>
+          <td>MATHEMATICS</td>
+          <td><b>068</b></td>
+        </tr>
+
+        <tr>
+          <td>72</td>
+          <td>SCIENCE & TECHNOLOGY</td>
+          <td><b>065</b></td>
+        </tr>
+
+        <tr>
+          <td>73</td>
+          <td>SOCIAL SCIENCES</td>
+          <td><b>071</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary">
+
+      <div class="summary-row">
+        <div>TOTAL :</div>
+        <div>$366+10/500</div>
+      </div>
+
+      <div class="summary-row">
+        <div>PERCENTAGE :</div>
+        <div>£ 75.20</div>
+      </div>
+
+      <div>
+        RESULT : <span class="pass">PASS</span>
+      </div>
+
+      <div style="font-size:14px;color:#666;">
+        $ - Additional sport/Art marks
+      </div>
+
+    </div>
+
+    <div class="footnote">
+      £- Indicates total marks and Percentage calculated on "Best 5 Criteria".
+    </div>
+
+    <div class="disclaimer">
+      <h3>DISCLAIMER:</h3>
+
+      <p>
+        Neither service provider nor Maharashtra state board of secondary & higher
+        secondary education, pune is responsible for any inadvertent error that may
+        have crept in the results being published online.
+      </p>
+    </div>
+
+    <div class="print-wrap">
+      <button class="print-btn" onclick="window.print()">Print</button>
+    </div>
+
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <script>
+
+    const validSeat = "F132183";
+    const validMother = "PRANITA";
+
+    function checkResult() {
+
+      const seat = document.getElementById("seatNo").value.trim().toUpperCase();
+      const mother = document.getElementById("motherName").value.trim().toUpperCase();
+
+      if(seat === validSeat && mother === validMother) {
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("resultPage").style.display = "block";
+
+      } else {
+
+        document.getElementById("errorBox").style.display = "block";
+
+      }
+    }
+
+    function logout() {
+
+      document.getElementById("loginPage").style.display = "block";
+      document.getElementById("resultPage").style.display = "none";
+
+      document.getElementById("seatNo").value = "";
+      document.getElementById("motherName").value = "";
+      document.getElementById("errorBox").style.display = "none";
+
+    }
+
+  </script>
+
+</body>
+</html>
+
